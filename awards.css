@@ -1,0 +1,52 @@
+.archive,.caseAwards{border-top:1px solid var(--rule);padding:46px 0 54px}
+.archive .heading{margin-bottom:12px}
+.archive .switchers{margin-bottom:24px}
+.awardGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:27px 22px;margin-block:24px 32px}
+.ceramicProof{grid-template-columns:repeat(4,minmax(0,1fr))}
+.awardCard{min-width:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.awardCard[hidden],.proofControls button[hidden]{display:none}
+.b .proofImage{aspect-ratio:1.42;background:#e9edf1;border-radius:0}
+.b .proofImage img{object-fit:contain;width:100%;height:100%}
+.awardCard figcaption{display:flex;flex-direction:column;align-items:flex-start;padding:20px 21px 22px;margin:0;flex:1;line-height:1.55}
+.awardMeta{color:var(--accent);font-size:14px;line-height:1.6}
+.awardCard h3,.nomination h3{font-size:21px;letter-spacing:-.02em;margin:8px 0;color:var(--ink);line-height:1.35}
+.awardCard p{font-size:15px;line-height:1.7}
+.awardLink{color:var(--accent);display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;line-height:1.5;padding-top:18px;margin-top:auto}
+.awardLink .ic{width:16px;height:16px}
+.awardLink:hover{color:var(--ink)}
+.topAward{grid-column:1/-1;display:grid;grid-template-columns:46% 54%;align-items:center;background:linear-gradient(112deg,#142439,var(--card))}
+.topAward figcaption{padding:26px clamp(25px,4vw,64px)}
+.topAward h3{font-size:clamp(26px,2.4vw,38px);color:#ffda94;margin:12px 0}
+.topAward p{font-size:17px;color:var(--ink)}
+.topAward .awardMeta{font-size:16px}
+.topAward .awardStory{margin-top:16px;color:var(--muted);font-size:16px}
+.topAward .proofImage{height:100%}
+.otherHonours{border-top:1px solid var(--rule)}
+.otherHonours>div{display:grid;grid-template-columns:26% 1fr;gap:15px;padding:18px 0;border-top:1px solid var(--rule)}
+.otherHonours h3{color:var(--accent);font-size:17px;line-height:1.75}
+.otherHonours ul{margin:0;padding:0 0 0 20px;line-height:1.85}
+.otherHonours li+li{margin-top:6px}
+.nomination{display:grid;grid-template-columns:minmax(170px,23%) 1fr;align-items:center;gap:5%;margin-top:42px}
+.b .nomination .proofImage{aspect-ratio:1280/1250;border-radius:6px}
+.nomination h3{font-size:26px;margin:12px 0}
+.nomination p{max-width:680px}
+.caseAwards .nomination{margin-top:0}
+.caseAwards>h2{margin:0 0 14px;font-size:27px}
+.caseAwards>.awardLink{padding-top:0}
+.caseAwards .nomination+.awardLink{padding-top:23px}
+.jumpAwards{padding-top:24px}
+.proofView{color:var(--ink);width:min(96vw,1600px);height:94vh;height:94dvh;max-width:96vw;background:#0c1521;margin:auto;border-radius:8px;cursor:default;overflow:hidden}
+.proofView[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.proofView::backdrop{background:#030a13ec}
+.proofPane{cursor:zoom-in;overflow:auto;overscroll-behavior:contain}
+.proofPane img{display:block;width:100%;height:100%;max-height:none;object-fit:contain}
+.proofPane.enlarged{cursor:zoom-out}
+.proofPane.enlarged img{width:max(148%,1150px);height:auto;max-width:none}
+.proofControls{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 5px}
+.proofControls span{font:14px var(--mono)}
+.proofControls button{position:static;min-width:40px;height:40px;padding:0 10px;display:grid;place-items:center;color:var(--ink);background:var(--card);border-radius:5px;border:1px solid var(--rule);font-size:14px}
+.proofControls button:hover{color:var(--accent);border-color:var(--accent)}
+body:has(.proofView[open]){overflow:hidden}
+@media(max-width:1150px){.ceramicProof{grid-template-columns:repeat(2,minmax(0,1fr))}.topAward .proofImage{height:auto}.topAward p,.topAward .awardStory{font-size:15px}}
+@media(max-width:920px){.awardGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.awardCard figcaption{padding:18px}.topAward .awardStory{display:none}.nomination{grid-template-columns:30% 1fr}}
+@media(max-width:650px){.archive,.caseAwards{padding:32px 0}.awardGrid,.topAward,.nomination,.otherHonours>div{grid-template-columns:1fr}.topAward .awardStory{display:block}.nomination{gap:20px;margin-top:30px}.b .nomination .proofImage{width:min(100%,310px)}.nomination h3,.caseAwards>h2{font-size:23px}.otherHonours>div{gap:8px}.proofControls{gap:6px}.proofControls button{padding:0 6px}.proofView{height:85dvh}.topAward h3{font-size:24px}}

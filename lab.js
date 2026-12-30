@@ -1,0 +1,16 @@
+function titlebar(zh,en,sub=''){return `<div class="framebar">${ic('layers')}<strong>${tr(zh,en)}</strong><small>${sub}</small></div>`}
+function equity(){return `<div class="frame equity">${titlebar('股权穿透演示','Ownership explorer',tr('模拟数据','Sample data'))}
+<svg class="network" viewBox="0 0 480 210">
+<path d="M108 104H371 M109 88Q130 40 188 40H283Q350 40 370 90" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M109 88Q130 40 188 40H283Q350 40 370 90" fill="none" stroke="currentColor" stroke-width="2"/>
+${[[72,105,'甲','A'],[240,40,'乙','B'],[407,105,'丙','C']].map(([x,y,z,e],i)=>`<rect x="${x-51}" y="${y-23}" width="102" height="46" rx="10" fill="${i===2?'var(--accent)':'var(--card)'}" stroke="var(--accent)"/><text x="${x}" y="${y+6}" font-weight="600" fill="${i===2?'var(--card)':'var(--ink)'}">${tr(z+'公司','Firm '+e)}</text>`).join('')}
+<text id="pct" x="135" y="34">60%</text><text x="344" y="34">40%</text><text x="240" y="95">5%</text>
+<text x="240" y="129" fill="var(--muted)" font-size="14">${tr('直接持股','Direct stake')}</text>
+<text x="240" y="188" fill="currentColor" font-size="33" aria-live="polite" id="sum" font-weight="bold">29%</text></svg>
+<div class="eqfoot"><label for="amount">${tr('甲持有乙的比例','A’s stake in B')}<strong id="percent">60%</strong></label><input id="amount" type="range" min="0" max="100" value="60" oninput="calc(this.value)"/><p id="formula">5% + 60% × 40% = 29%</p></div></div>`}
+function calc(n){let v=Number((5+n*.4).toFixed(1))+'%';if($('#total')){$('#total').textContent=v;$('#indirect').textContent=n+'% × 40% = '+Number((n*.4).toFixed(1))+'%'}$('#percent').textContent=$('#pct').textContent=n+'%';$('#sum').textContent=v;$('#formula').textContent='5% + '+n+'% × 40% = '+v}
+function queryBox(){return `<div class="frame qaApp">${titlebar('量子企业检索','Company explorer',tr('虚构机构','Fictional data'))}<div class="filters"><input aria-label="Search" oninput="searchQA()" id="search" placeholder="${tr('搜索企业名','Find a company')}"><select id="region" aria-label="Region" onchange="searchQA()"><option value="">${tr('所有地区','All regions')}</option><option>NSW</option><option>VIC</option><option>QLD</option></select></div><div id="results" aria-live="polite">${rows()}</div></div>`}
+function rows(q='',r=''){return [['Lumen Q','NSW','Photonics'],['Orbit 03','VIC','Computing'],['Atlas Lab','QLD','Sensing'],['Photon Valley','NSW','Photonics']].filter(([n,v])=>n.toLowerCase().includes(q.trim().toLowerCase())&&(!r||r===v)).map(([n,v,t])=>`<p><strong>${n}</strong><span>${v}</span><span>${t}</span></p>`).join('')||'<p>'+tr('无匹配项','No results')+'</p>'}
+function searchQA(){$('#results').innerHTML=rows($('#search').value,$('#region').value)}
+function visual(k){if(paths[k])return chart(k);if(k==='gf')return equity();if(k==='qa')return queryBox();return `<div class="frame screen">${titlebar(k==='jira'?'版本看板':'中英文设计稿',k==='jira'?'Release dashboard':'Design boards',k==='jira'?'JIRA':'FIGMA')}<button class="previewPic ${k==='jira'?'actual':''}" aria-label="Zoom" onclick="zoom(this)"><img src="assets/${k==='jira'?'jira':'design'}.webp" alt="${nameOf(k)}">${ic('plus')}</button></div>`}
+function zoom(b){$('#viewer img').src=b.querySelector('img').src;$('#viewer img').alt=b.querySelector('img').alt;$('#viewer').showModal()}
